@@ -1,6 +1,6 @@
 # Automation Portal — Privacy Policy
 
-_Last updated: 9 November 2026_
+_Last updated: 22 November 2026_
 
 Automation Portal ("the app") is an automation app for Windows. You build shortcuts and automations that run on your own PC.
 This policy explains what information the app uses, where that information goes, and what control you have over it.
@@ -8,7 +8,7 @@ This policy explains what information the app uses, where that information goes,
 ## The short version
 
 - **Your shortcuts, automations, snippets and run history stay on your PC.** We don't run any servers that receive them.
-- **No accounts, no ads, no analytics, no tracking.** The app sends no usage data, crash reports or identifiers to us.
+- **No accounts, no ads, no analytics, no tracking.** The app sends no usage data or identifiers to us. **Crash reports are on by default and can be turned off at any time** (see "Crash reports" below).
 - The app only connects to the internet when **a shortcut you run, or an automation you set up, uses an online action**,
   for example getting the weather or opening a web page. It connects only to the service that action needs.
 - Anything sensitive the app works with (keystrokes, clipboard, location, microphone, files) is used **only to carry
@@ -36,6 +36,7 @@ notes, exported shortcuts or a library in OneDrive, stay where you put them.
 |---|---|---|
 | **Keyboard** (typed-phrase triggers, text snippets, the click-and-keystroke recorder) | Spotting the abbreviations and phrases you set up, and recording steps while you have recording switched on | Processed in memory on your PC. Keystrokes aren't saved or sent anywhere. The app skips password fields. Recorded steps are saved only into the shortcut you're recording. |
 | **Clipboard** | Clipboard actions, the Clipboard variable, and "when I copy something" automations | Stays on your PC unless one of your shortcuts sends it somewhere |
+| **Notifications** | "When a notification arrives" automations, after you allow it in Windows Settings | The app reads the notification's title, text and app name only to pass them to your shortcut. They stay on your PC unless one of your shortcuts sends them somewhere. |
 | **Location** | "Get Current Location", weather and sunrise/sunset actions and triggers | Used on your PC. If Windows location is unavailable, the app may estimate your area from your internet (IP) address using a location lookup service. A place name may be looked up via OpenStreetMap Nominatim. |
 | **Microphone and camera** | Dictation and audio-recording actions. "When I'm in a call" automations check only *whether* the mic or camera is in use, as reported by Windows | Recordings are saved where your shortcut puts them. The app never records audio or video for any other purpose. |
 | **Screen** | Screenshot, "Grab Text from Screen" and "Pick Color" actions | Captured images and recognised text stay on your PC unless your shortcut sends them somewhere |
@@ -56,11 +57,25 @@ These connections happen only when an action or automation you set up needs them
 | The AI service you choose — Anthropic (Claude), OpenAI (ChatGPT), Google (Gemini), DeepSeek, Moonshot AI (Kimi), Microsoft Azure OpenAI, or another service you configure | AI actions, only after you add your own key for that service | The text, images or documents you send to the AI action, under that provider's own privacy terms. **Local AI** (Ollama, LM Studio) runs on your PC and sends nothing over the internet. |
 | Any website or web service you name | "Get Contents of URL", web page, RSS, download and "a web page changes" actions | Whatever your shortcut sends to that address |
 | Your calendar's .ics link | "Before a calendar event" automations | A standard request to the link you provide |
+| Sentry (sentry.io, EU region, Germany) | Only when the app crashes, and only while **Send crash reports** is on (it is on by default; turn it off in Settings > Privacy) | Crash details: the error type, stack trace, app version and Windows version. File names, paths, your user name and your PC name are removed. No shortcut contents or names, files, clipboard or typed text are included. No IP address is stored. |
 | Microsoft Outlook (classic) on your PC | Email and calendar actions | Drafts and events are created in your own Outlook |
 
 Each of these services is run by a third party with its own privacy policy. Automation Portal doesn't send them anything
 beyond what the action needs.
 
+<a id="crash-reports"></a>
+## Crash reports
+
+Crash reports are **on by default, from first launch**, so problems can be fixed quickly. The welcome offers a ticked box you can untick with one click, and
+**Settings > Privacy > Send crash reports** turns them off or on at any time. Turning them off stops sending straight away, and the app doesn't ask again.
+
+**What is sent, only when the app crashes:** the error type, a scrubbed error message, the stack trace (code locations in the app), the app version,
+and the Windows version. It goes to Sentry (sentry.io), hosted in Germany. No IP address is stored. Crash reports are kept for 90 days and then deleted.
+
+**What is never sent:** your shortcuts and automations (their contents or names), step settings, files and file names, folder paths (which would
+contain your Windows user name), text you typed, clipboard contents, your Windows user name, account names, PC name, e-mail addresses, web addresses,
+keys and tokens. Before anything leaves your PC, the app removes these from the error message and from every other field of the report, and drops
+the report if it can't be sure. The app never sends crash reports when it runs with a custom data folder.
 ## Shortcuts you import or share
 
 Exported `.autoportal` files contain only the shortcut itself (its actions and settings), never your run history,
@@ -77,4 +92,5 @@ changes will also be mentioned in the app's release notes.
 
 ## Contact
 
-Questions about privacy: **mindthaapp@gmail.com**
+Questions about privacy, feedback and Store support: **mindthaapp@gmail.com**
+
